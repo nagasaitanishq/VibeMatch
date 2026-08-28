@@ -1,7 +1,29 @@
 import os
 import time
 import json
-import ollama
+import base64
+import mimetypes
+import requests
+
+
+OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+
+# Vision model
+MODEL_NAME = "google/gemini-2.5-flash"
+
+
+def image_to_data_url(image_path):
+    mime_type, _ = mimetypes.guess_type(image_path)
+
+    if not mime_type:
+        mime_type = "image/jpeg"
+
+    with open(image_path, "rb") as image_file:
+        encoded = base64.b64encode(
+            image_file.read()
+        ).decode("utf-8")
+
+    return f"data:{mime_type};base64,{encoded}"
 
 
 def analyze_image(image_path=None, prompt="", language="Any"):
@@ -13,126 +35,186 @@ def analyze_image(image_path=None, prompt="", language="Any"):
             "message": "Please upload an image or enter a description."
         }
 
-    # Select model based on input
-    if image_path:
-        model_name = "minicpm-v:8b"
+    api_key = os.getenv("OPENROUTER_API_KEY")
 
-        instructions = f"""
+    if not api_key:
+        return {
+            "status": "error",
+            "message": "OPENROUTER_API_KEY is not configured."
+        }
+
+    # =====================================================
+    # INSTRUCTIONS
+    # =====================================================
+
+    instructions = f"""
 Language: {language}
 
 User Prompt:
 {prompt}
 
-Analyze the uploaded image.
+"""
 
-If the user also provided a prompt, combine both.
+    if image_path:
+        instructions += """
+Analyze the uploaded image and understand its overall
+mood, atmosphere, colors, environment and emotional feeling.
 
-Return ONLY valid JSON in this format:
+If the user also provided a prompt, combine the image
+understanding with the user's prompt.
 
-{{
-  "mood":"",
-  "genre":"",
-  "energy":"",
-  "language":"",
-  "search_query":"",
-  "reason":""
-}}
-
-Rules:
-- Keep reason under 10 words.
-- Make search_query suitable for Spotify.
-- Return ONLY JSON.
+Recommend music that matches the image and prompt.
 """
 
     else:
-        model_name = "qwen2.5:1.5b"
-
-        instructions = f"""
-Language: {language}
-
-User Prompt:
-{prompt}
-
+        instructions += """
 Recommend songs using ONLY the user's description.
+"""
 
-Return ONLY valid JSON in this format:
+    instructions += """
 
-{{
-  "mood":"",
-  "genre":"",
-  "energy":"",
-  "language":"",
-  "search_query":"",
-  "reason":""
-}}
+Return ONLY valid JSON in exactly this format:
+
+{
+  "mood": "",
+  "genre": "",
+  "energy": "",
+  "language": "",
+  "search_query": "",
+  "reason": ""
+}
 
 Rules:
 - Keep reason under 10 words.
 - Make search_query suitable for Spotify.
-- Return ONLY JSON.
+- Do not add markdown.
+- Do not add explanations outside JSON.
 """
 
-    messages = [
+    # =====================================================
+    # MESSAGE
+    # =====================================================
+
+    content = [
         {
-            "role": "user",
-            "content": instructions
+            "type": "text",
+            "text": instructions
         }
     ]
 
-    # Add image only if uploaded
+    # Add image if uploaded
     if image_path:
-        messages[0]["images"] = [image_path]
-
-    try:
-
-        print("====================================")
-        print("Calling Ollama...")
-        print("Using model:", model_name)
-
-        start = time.time()
 
         print("========== IMAGE DEBUG ==========")
         print("Image Path:", image_path)
-        print(
-            "Exists:",
-            os.path.exists(image_path)
-            if image_path
-            else False
-        )
+        print("Exists:", os.path.exists(image_path))
 
-        if image_path:
+        if os.path.exists(image_path):
             print(
                 "Size:",
                 os.path.getsize(image_path)
             )
 
-        print("Messages:", messages)
         print("=================================")
 
-        response = ollama.chat(
-            model=model_name,
-            messages=messages,
-            format="json",
-            options={
-                "temperature": 0.1,
-                "num_predict": 150
+        image_data_url = image_to_data_url(image_path)
+
+        content.append(
+            {
+                "type": "image_url",
+                "image_url": {
+                    "url": image_data_url
+                }
             }
+        )
+
+    # =====================================================
+    # OPENROUTER REQUEST
+    # =====================================================
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json"
+    }
+
+    payload = {
+        "model": MODEL_NAME,
+        "messages": [
+            {
+                "role": "user",
+                "content": content
+            }
+        ],
+        "temperature": 0.1,
+        "max_tokens": 200
+    }
+
+    try:
+
+        print("====================================")
+        print("Calling OpenRouter...")
+        print("Using model:", MODEL_NAME)
+
+        start = time.time()
+
+        response = requests.post(
+            OPENROUTER_URL,
+            headers=headers,
+            json=payload,
+            timeout=120
         )
 
         end = time.time()
 
-        print("Ollama Finished!")
         print(
-            f"Ollama Time: {end-start:.2f} seconds"
+            f"OpenRouter Time: {end - start:.2f} seconds"
         )
 
-        text = response["message"]["content"]
+        # Show API error clearly
+        if not response.ok:
+
+            print("========== OPENROUTER ERROR ==========")
+            print("Status:", response.status_code)
+            print("Response:", response.text)
+            print("======================================")
+
+            return {
+                "status": "error",
+                "message": (
+                    f"OpenRouter error "
+                    f"{response.status_code}: "
+                    f"{response.text}"
+                )
+            }
+
+        data = response.json()
+
+        # =================================================
+        # AI RESPONSE
+        # =================================================
+
+        text = data["choices"][0]["message"]["content"]
 
         print("========== AI RAW RESPONSE ==========")
         print(text)
         print("====================================")
 
+        # Remove possible markdown fences
+        text = text.strip()
+
+        if text.startswith("```json"):
+            text = text[7:]
+
+        if text.startswith("```"):
+            text = text[3:]
+
+        if text.endswith("```"):
+            text = text[:-3]
+
+        text = text.strip()
+
         try:
+
             result = json.loads(text)
 
         except json.JSONDecodeError:
@@ -148,12 +230,25 @@ Rules:
             **result
         }
 
+    except requests.exceptions.Timeout:
+
+        return {
+            "status": "error",
+            "message": "OpenRouter request timed out."
+        }
+
+    except requests.exceptions.RequestException as e:
+
+        print("REQUEST ERROR:", str(e))
+
+        return {
+            "status": "error",
+            "message": f"OpenRouter connection error: {str(e)}"
+        }
+
     except Exception as e:
 
-        print(
-            "ERROR:",
-            str(e)
-        )
+        print("ERROR:", str(e))
 
         return {
             "status": "error",
