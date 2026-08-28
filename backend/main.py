@@ -52,6 +52,7 @@ app.add_middleware(
         "http://127.0.0.1:5174",
         "http://192.168.0.100:5173",
         "http://192.168.0.100:5174",
+        "https://vibe-match-henna.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
