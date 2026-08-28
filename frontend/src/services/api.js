@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://192.168.0.100:8000",
+  baseURL: "https://vibematch-s9eq.onrender.com",
 });
 
 export default api;
