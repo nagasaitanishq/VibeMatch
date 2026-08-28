@@ -1,0 +1,763 @@
+/* ========================================
+   DISCOVER PAGE
+   ======================================== */
+
+.discover-page {
+    width: min(1100px, 92%);
+
+    margin: 0 auto;
+
+    padding: 70px 0 90px;
+
+    color: white;
+}
+
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.discover-header {
+    text-align: center;
+
+    margin-bottom: 60px;
+}
+
+.discover-icon {
+    display: block;
+
+    font-size: 45px;
+
+    margin-bottom: 15px;
+
+    animation: discoverFloat 3s ease-in-out infinite;
+}
+
+.discover-header h1 {
+    margin: 0 0 12px;
+
+    color: #1DB954;
+
+    font-size: 42px;
+}
+
+.discover-header p {
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    color: #999;
+
+    font-size: 17px;
+
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   DISCOVER SECTIONS
+   ======================================== */
+
+.discover-section {
+    margin-bottom: 55px;
+}
+
+.discover-section h2 {
+    margin-bottom: 25px;
+
+    font-size: 25px;
+}
+
+
+/* ========================================
+   MOOD GRID
+   ======================================== */
+
+.vibe-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 18px;
+}
+
+
+/* ========================================
+   MOOD CARD
+   ======================================== */
+
+.vibe-card {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    min-height: 110px;
+
+    padding: 20px;
+
+    background: #151515;
+
+    border: 1px solid #2d2d2d;
+
+    border-radius: 18px;
+
+    color: white;
+
+    cursor: pointer;
+
+    text-align: left;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Green indicator */
+
+.vibe-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    bottom: 0;
+
+    width: 3px;
+
+    background: #1DB954;
+
+    transform: scaleY(0);
+
+    transform-origin: center;
+
+    transition:
+        transform 0.3s ease;
+}
+
+
+/* Mood hover */
+
+.vibe-card:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(29, 185, 84, 0.6);
+
+    background: #191919;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Mood selected */
+
+.vibe-card.selected {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(29, 185, 84, 0.15),
+            rgba(29, 185, 84, 0.04)
+        );
+
+    border-color: #1DB954;
+
+    box-shadow:
+        0 10px 30px rgba(29, 185, 84, 0.12);
+
+    animation: selectedCard 0.3s ease;
+}
+
+
+.vibe-card.selected::before {
+    transform: scaleY(1);
+}
+
+
+/* ========================================
+   MOOD EMOJI
+   ======================================== */
+
+.vibe-emoji {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    width: 48px;
+
+    height: 48px;
+
+    flex-shrink: 0;
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    font-size: 32px;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+
+.vibe-card:hover .vibe-emoji {
+    transform: scale(1.08);
+}
+
+
+.vibe-card.selected .vibe-emoji {
+    background: rgba(29, 185, 84, 0.12);
+
+    transform: scale(1.08);
+}
+
+
+/* Mood name */
+
+.vibe-name {
+    font-size: 18px;
+
+    font-weight: bold;
+}
+
+
+/* ========================================
+   SELECTED CHECK
+   ======================================== */
+
+.selected-check {
+    position: absolute;
+
+    right: 15px;
+
+    top: 15px;
+
+    width: 26px;
+
+    height: 26px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border-radius: 50%;
+
+    background: #1DB954;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    animation: checkPop 0.3s ease;
+}
+
+
+/* ========================================
+   LANGUAGE SECTION
+   ======================================== */
+
+.language-section {
+    width: min(700px, 100%);
+
+    margin-left: auto;
+
+    margin-right: auto;
+}
+
+
+.language-section h2 {
+    text-align: center;
+}
+
+
+/* ========================================
+   LANGUAGE DROPDOWN
+   ======================================== */
+
+.language-select-wrapper {
+    position: relative;
+
+    width: 100%;
+
+    margin: 0 auto;
+}
+
+
+/* Globe */
+
+.language-globe {
+    position: absolute;
+
+    left: 18px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 2;
+
+    font-size: 20px;
+
+    pointer-events: none;
+}
+
+
+/* Select */
+
+.language-select {
+    width: 100%;
+
+    min-height: 58px;
+
+    padding: 0 50px 0 52px;
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    border: 1px solid #2d2d2d;
+
+    border-radius: 16px;
+
+    background-color: #151515;
+
+    color: #ddd;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    outline: none;
+
+    transition:
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* Custom dropdown arrow */
+
+.language-select-wrapper::after {
+    content: "⌄";
+
+    position: absolute;
+
+    right: 20px;
+
+    top: 50%;
+
+    transform: translateY(-55%);
+
+    color: #1DB954;
+
+    font-size: 22px;
+
+    pointer-events: none;
+}
+
+
+/* Dropdown hover */
+
+.language-select:hover {
+    background-color: #191919;
+
+    border-color: rgba(29, 185, 84, 0.6);
+}
+
+
+/* Dropdown focus */
+
+.language-select:focus {
+    border-color: #1DB954;
+
+    background-color: #181818;
+
+    box-shadow:
+        0 0 0 3px rgba(29, 185, 84, 0.1);
+}
+
+
+/* Dropdown options */
+
+.language-select option {
+    background: #151515;
+
+    color: white;
+}
+
+
+/* Option groups */
+
+.language-select optgroup {
+    background: #151515;
+
+    color: #1DB954;
+
+    font-weight: bold;
+}
+
+
+/* ========================================
+   SELECTION SUMMARY
+   ======================================== */
+
+.selection-summary {
+    max-width: 700px;
+
+    margin: 35px auto 25px;
+
+    padding: 24px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(29, 185, 84, 0.09),
+            rgba(29, 185, 84, 0.03)
+        );
+
+    border: 1px solid rgba(29, 185, 84, 0.3);
+
+    border-radius: 18px;
+
+    animation: summaryAppear 0.35s ease;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+
+.selection-summary h3 {
+    margin: 0 0 16px;
+
+    color: #1DB954;
+
+    font-size: 19px;
+}
+
+
+/* Selection tags */
+
+.selection-tags {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+
+.selection-tags span {
+    padding: 9px 16px;
+
+    background: #171717;
+
+    border: 1px solid #333;
+
+    border-radius: 20px;
+
+    color: #ddd;
+
+    font-size: 14px;
+
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.selection-tags span:hover {
+    border-color: #1DB954;
+
+    transform: translateY(-2px);
+}
+
+
+/* ========================================
+   FIND SONGS BUTTON
+   ======================================== */
+
+.find-songs-btn {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 10px;
+
+    width: min(500px, 100%);
+
+    margin: 30px auto;
+
+    padding: 16px 25px;
+
+    border: none;
+
+    border-radius: 35px;
+
+    background: #1DB954;
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 25px rgba(29, 185, 84, 0.12);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Button hover */
+
+.find-songs-btn:hover:not(:disabled) {
+    background: #1ed760;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 35px rgba(29, 185, 84, 0.25);
+}
+
+
+/* Button click */
+
+.find-songs-btn:active:not(:disabled) {
+    transform: translateY(-1px) scale(0.99);
+}
+
+
+/* Disabled button */
+
+.find-songs-btn:disabled {
+    background: #3a3a3a;
+
+    color: #777;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+}
+
+
+/* ========================================
+   TIP
+   ======================================== */
+
+.discover-tip {
+    max-width: 700px;
+
+    margin: 25px auto 0;
+
+    padding: 18px 22px;
+
+    text-align: center;
+
+    color: #999;
+
+    background:
+        rgba(29, 185, 84, 0.04);
+
+    border: 1px solid rgba(29, 185, 84, 0.15);
+
+    border-radius: 15px;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes discoverFloat {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes selectedCard {
+
+    0% {
+        transform: scale(0.97);
+    }
+
+    60% {
+        transform: scale(1.01);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+@keyframes checkPop {
+
+    0% {
+        transform: scale(0);
+
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.2);
+
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes summaryAppear {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ========================================
+   TABLET
+   ======================================== */
+
+@media (max-width: 800px) {
+
+    .vibe-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .discover-header h1 {
+        font-size: 35px;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 550px) {
+
+    .discover-page {
+        width: 90%;
+
+        padding-top: 45px;
+    }
+
+
+    .vibe-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .discover-header h1 {
+        font-size: 30px;
+    }
+
+
+    .discover-header p {
+        font-size: 15px;
+    }
+
+
+    .discover-section h2 {
+        font-size: 22px;
+    }
+
+
+    .vibe-card {
+        min-height: 95px;
+    }
+
+
+    .vibe-emoji {
+        width: 44px;
+
+        height: 44px;
+
+        font-size: 29px;
+    }
+
+
+    .language-select {
+        min-height: 55px;
+
+        font-size: 15px;
+    }
+
+
+    .selection-summary {
+        padding: 20px 15px;
+    }
+
+
+    .find-songs-btn {
+        font-size: 16px;
+
+        padding: 15px 20px;
+    }
+
+}

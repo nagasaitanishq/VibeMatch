@@ -1,0 +1,571 @@
+/* ========================================
+   UPLOAD CARD
+   ======================================== */
+
+.upload-card {
+    width: min(850px, 100%);
+
+    margin: 50px auto 0;
+
+    padding: 35px;
+
+    box-sizing: border-box;
+
+    background:
+        rgba(18, 18, 18, 0.88);
+
+    border: 1px solid #292929;
+
+    border-radius: 24px;
+
+    color: white;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.18);
+
+    backdrop-filter: blur(10px);
+
+    animation: uploadAppear 0.6s ease;
+}
+
+
+/* ========================================
+   TITLE
+   ======================================== */
+
+.upload-card h2 {
+    margin: 0;
+
+    text-align: center;
+
+    font-size: 28px;
+
+    color: white;
+}
+
+
+.upload-card > p {
+    margin: 10px auto 30px;
+
+    max-width: 600px;
+
+    text-align: center;
+
+    color: #888;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   DROP ZONE
+   ======================================== */
+
+.drop-zone {
+    position: relative;
+
+    min-height: 230px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 25px;
+
+    box-sizing: border-box;
+
+    border: 2px dashed #333;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255, 255, 255, 0.015);
+
+    text-align: center;
+
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* Hover */
+
+.drop-zone:hover {
+    border-color:
+        rgba(29, 185, 84, 0.5);
+
+    background:
+        rgba(29, 185, 84, 0.025);
+}
+
+
+/* Dragging */
+
+.drop-zone.active {
+    border-color: #1DB954;
+
+    background:
+        rgba(29, 185, 84, 0.08);
+
+    transform: scale(1.01);
+
+    box-shadow:
+        0 0 30px rgba(29, 185, 84, 0.08);
+}
+
+
+/* ========================================
+   DROP TEXT
+   ======================================== */
+
+.drop-zone h3 {
+    margin: 0 0 8px;
+
+    font-size: 20px;
+
+    color: #ddd;
+}
+
+
+.drop-zone > p {
+    margin: 0 0 18px;
+
+    color: #777;
+
+    font-size: 14px;
+}
+
+
+/* ========================================
+   BROWSE BUTTON
+   ======================================== */
+
+.browse-btn {
+    padding: 11px 20px;
+
+    border: 1px solid rgba(29, 185, 84, 0.4);
+
+    border-radius: 25px;
+
+    background:
+        rgba(29, 185, 84, 0.08);
+
+    color: #1DB954;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.browse-btn:hover {
+    background: #1DB954;
+
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(29, 185, 84, 0.2);
+}
+
+
+/* ========================================
+   IMAGE PREVIEW
+   ======================================== */
+
+.preview-image {
+    width: min(100%, 280px);
+
+    height: 190px;
+
+    object-fit: cover;
+
+    border-radius: 16px;
+
+    border: 1px solid #333;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.3);
+
+    animation: previewAppear 0.35s ease;
+}
+
+
+/* ========================================
+   REMOVE IMAGE
+   ======================================== */
+
+.remove-image-btn {
+    margin-top: 14px;
+
+    padding: 8px 14px;
+
+    border: 1px solid rgba(239, 68, 68, 0.25);
+
+    border-radius: 20px;
+
+    background:
+        rgba(239, 68, 68, 0.06);
+
+    color: #ff7777;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.remove-image-btn:hover {
+    background:
+        rgba(239, 68, 68, 0.14);
+
+    color: #ff5555;
+
+    transform: translateY(-2px);
+}
+
+
+/* ========================================
+   PROMPT SECTION
+   ======================================== */
+
+.prompt-section {
+    margin-top: 30px;
+}
+
+
+.prompt-section label,
+.language-section label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #ccc;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+.prompt-section textarea {
+    width: 100%;
+
+    min-height: 140px;
+
+    padding: 16px;
+
+    box-sizing: border-box;
+
+    resize: vertical;
+
+    border: 1px solid #2d2d2d;
+
+    border-radius: 15px;
+
+    outline: none;
+
+    background: #151515;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+
+.prompt-section textarea::placeholder {
+    color: #666;
+
+    opacity: 1;
+}
+
+
+.prompt-section textarea:hover {
+    border-color: #444;
+}
+
+
+.prompt-section textarea:focus {
+    border-color: #1DB954;
+
+    background: #181818;
+
+    box-shadow:
+        0 0 0 3px rgba(29, 185, 84, 0.08);
+}
+
+
+/* ========================================
+   LANGUAGE
+   ======================================== */
+
+.language-section {
+    margin-top: 25px;
+}
+
+
+.language-section select {
+    width: 100%;
+
+    min-height: 55px;
+
+    padding: 0 18px;
+
+    box-sizing: border-box;
+
+    appearance: auto;
+
+    border: 1px solid #2d2d2d;
+
+    border-radius: 15px;
+
+    outline: none;
+
+    background: #151515;
+
+    color: #ddd;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.language-section select:hover {
+    border-color:
+        rgba(29, 185, 84, 0.5);
+
+    background: #191919;
+}
+
+
+.language-section select:focus {
+    border-color: #1DB954;
+
+    box-shadow:
+        0 0 0 3px rgba(29, 185, 84, 0.08);
+}
+
+
+.language-section option,
+.language-section optgroup {
+    background: #151515;
+
+    color: white;
+}
+
+
+/* ========================================
+   RECOMMEND BUTTON
+   ======================================== */
+
+.upload-card > button:last-child {
+    width: min(450px, 100%);
+
+    display: block;
+
+    margin: 30px auto 0;
+
+    padding: 16px 25px;
+
+    border: none;
+
+    border-radius: 35px;
+
+    background: #1DB954;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 12px 30px rgba(29, 185, 84, 0.18);
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.upload-card > button:last-child:hover:not(:disabled) {
+    background: #1ed760;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 18px 40px rgba(29, 185, 84, 0.25);
+}
+
+
+.upload-card > button:last-child:active:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+
+.upload-card > button:last-child:disabled {
+    background: #3a3a3a;
+
+    color: #777;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+}
+
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes uploadAppear {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes previewAppear {
+
+    from {
+        opacity: 0;
+
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: scale(1);
+    }
+
+}
+
+
+/* ========================================
+   TABLET
+   ======================================== */
+
+@media (max-width: 700px) {
+
+    .upload-card {
+        padding: 28px 22px;
+    }
+
+    .upload-card h2 {
+        font-size: 24px;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 500px) {
+
+    .upload-card {
+        width: 92%;
+
+        padding: 24px 17px;
+
+        border-radius: 20px;
+    }
+
+
+    .upload-card h2 {
+        font-size: 22px;
+    }
+
+
+    .upload-card > p {
+        font-size: 14px;
+
+        margin-bottom: 25px;
+    }
+
+
+    .drop-zone {
+        min-height: 210px;
+
+        padding: 18px;
+    }
+
+
+    .drop-zone h3 {
+        font-size: 18px;
+    }
+
+
+    .preview-image {
+        height: 170px;
+    }
+
+
+    .prompt-section textarea {
+        min-height: 125px;
+    }
+
+
+    .upload-card > button:last-child {
+        font-size: 15px;
+
+        padding: 15px 20px;
+    }
+
+}

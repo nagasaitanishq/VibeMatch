@@ -1,0 +1,417 @@
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.footer {
+    position: relative;
+
+    margin-top: 80px;
+
+    padding: 60px 5% 25px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(10, 10, 10, 0.65),
+            #080808
+        );
+
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+
+    color: white;
+
+    overflow: hidden;
+}
+
+
+/* ========================================
+   TOP GREEN GLOW
+   ======================================== */
+
+.footer::before {
+    content: "";
+
+    position: absolute;
+
+    top: -120px;
+
+    left: 50%;
+
+    width: 500px;
+
+    height: 200px;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        rgba(29, 185, 84, 0.07);
+
+    filter: blur(70px);
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   FOOTER CONTENT
+   ======================================== */
+
+.footer-content {
+    position: relative;
+
+    z-index: 2;
+
+    width: min(1100px, 100%);
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        1.4fr
+        0.8fr
+        1.3fr;
+
+    gap: 70px;
+
+    padding-bottom: 45px;
+}
+
+
+/* ========================================
+   BRAND
+   ======================================== */
+
+.footer-brand h2 {
+    margin: 0 0 15px;
+
+    color: white;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.footer-brand h2:hover {
+    color: #1DB954;
+
+    transform: translateX(2px);
+}
+
+
+.footer-brand p {
+    max-width: 330px;
+
+    margin: 0;
+
+    color: #777;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   FOOTER HEADINGS
+   ======================================== */
+
+.footer-links h3,
+.footer-vibes h3 {
+    margin: 0 0 18px;
+
+    color: #ddd;
+
+    font-size: 16px;
+
+    font-weight: 700;
+}
+
+
+/* ========================================
+   EXPLORE LINKS
+   ======================================== */
+
+.footer-links {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+}
+
+
+.footer-links a {
+    position: relative;
+
+    display: inline-block;
+
+    width: fit-content;
+
+    margin-bottom: 12px;
+
+    color: #777;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.footer-links a::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: -3px;
+
+    width: 0;
+
+    height: 1px;
+
+    background: #1DB954;
+
+    transition:
+        width 0.25s ease;
+}
+
+
+.footer-links a:hover {
+    color: #1DB954;
+
+    transform: translateX(4px);
+}
+
+
+.footer-links a:hover::before {
+    width: 100%;
+}
+
+
+/* ========================================
+   QUICK VIBES
+   ======================================== */
+
+.quick-vibe-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(90px, 1fr));
+
+    gap: 9px;
+}
+
+
+.quick-vibe-grid button {
+    padding: 9px 8px;
+
+    border: 1px solid #292929;
+
+    border-radius: 12px;
+
+    background:
+        rgba(255, 255, 255, 0.025);
+
+    color: #999;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+.quick-vibe-grid button:hover {
+    transform: translateY(-3px);
+
+    border-color:
+        rgba(29, 185, 84, 0.5);
+
+    background:
+        rgba(29, 185, 84, 0.08);
+
+    color: white;
+}
+
+
+.quick-vibe-grid button:active {
+    transform: translateY(-1px);
+}
+
+
+/* ========================================
+   FOOTER BOTTOM
+   ======================================== */
+
+.footer-bottom {
+    position: relative;
+
+    z-index: 2;
+
+    width: min(1100px, 100%);
+
+    margin: 0 auto;
+
+    padding-top: 22px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+
+    text-align: center;
+}
+
+
+.footer-bottom p {
+    margin: 0;
+
+    color: #555;
+
+    font-size: 12px;
+}
+
+
+/* ========================================
+   ANIMATION
+   ======================================== */
+
+.footer-content > div {
+    animation: footerAppear 0.6s ease both;
+}
+
+
+.footer-brand {
+    animation-delay: 0.05s;
+}
+
+
+.footer-links {
+    animation-delay: 0.12s;
+}
+
+
+.footer-vibes {
+    animation-delay: 0.19s;
+}
+
+
+@keyframes footerAppear {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ========================================
+   TABLET
+   ======================================== */
+
+@media (max-width: 850px) {
+
+    .footer {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+
+    .footer-content {
+        grid-template-columns:
+            1fr 1fr;
+
+        gap: 45px;
+    }
+
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+
+    .footer-brand p {
+        max-width: 500px;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 550px) {
+
+    .footer {
+        margin-top: 60px;
+
+        padding:
+            45px 6% 22px;
+    }
+
+
+    .footer-content {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+        padding-bottom: 35px;
+    }
+
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+
+    .footer-brand h2 {
+        font-size: 23px;
+    }
+
+
+    .footer-links {
+        align-items: flex-start;
+    }
+
+
+    .quick-vibe-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .quick-vibe-grid button {
+        padding: 10px;
+
+        font-size: 12px;
+    }
+
+}

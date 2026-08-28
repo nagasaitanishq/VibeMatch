@@ -1,0 +1,108 @@
+.loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 50px auto;
+    padding: 35px 20px;
+    max-width: 700px;
+    color: white;
+    text-align: center;
+    animation: loaderFade 0.5s ease;
+}
+
+/* Spinner */
+
+.loader {
+    width: 75px;
+    height: 75px;
+    border: 7px solid #2a2a2a;
+    border-top: 7px solid #1DB954;
+    border-right: 7px solid #1DB954;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    margin-bottom: 25px;
+    box-shadow: 0 0 25px rgba(29, 185, 84, 0.15);
+}
+
+/* Text */
+
+.loader-container h2 {
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.loader-container p {
+    color: #999;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Animated dots */
+
+.loader-container h2::after {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    text-align: left;
+    animation: dots 1.5s infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes dots {
+    0% {
+        content: "";
+    }
+
+    25% {
+        content: ".";
+    }
+
+    50% {
+        content: "..";
+    }
+
+    75% {
+        content: "...";
+    }
+
+    100% {
+        content: "";
+    }
+}
+
+@keyframes loaderFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .loader-container {
+        margin: 35px auto;
+        padding: 25px 15px;
+    }
+
+    .loader {
+        width: 60px;
+        height: 60px;
+    }
+
+    .loader-container h2 {
+        font-size: 20px;
+    }
+}

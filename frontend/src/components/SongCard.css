@@ -1,0 +1,543 @@
+/* =========================================
+   30 SECOND PREVIEW PLAYER
+========================================= */
+
+.preview-player {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    box-sizing: border-box;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   PLAYER CONTROLS
+========================================= */
+
+.preview-controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+
+/* =========================================
+   PLAY / PAUSE
+   NO BACKGROUND
+========================================= */
+
+.preview-play-btn {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent !important;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease,
+        filter 0.2s ease;
+}
+
+
+/* =========================================
+   PLAY BUTTON HOVER
+========================================= */
+
+.preview-play-btn:hover {
+    background: transparent !important;
+
+    color: #1ed760;
+
+    transform: scale(1.12);
+
+    filter:
+        drop-shadow(
+            0 0 5px
+            rgba(29, 215, 96, 0.5)
+        );
+}
+
+
+/* =========================================
+   PLAY BUTTON FOCUS
+========================================= */
+
+.preview-play-btn:focus {
+    background: transparent !important;
+
+    border: none;
+
+    outline: none;
+
+    box-shadow: none;
+}
+
+
+/* =========================================
+   SMALL INSTAGRAM-STYLE AUDIO LINE
+========================================= */
+
+.mini-audio-line {
+    position: relative;
+
+    flex: 1;
+
+    height: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   BASE LINE
+========================================= */
+
+.mini-line-base {
+    position: relative;
+
+    width: 100%;
+
+    height: 3px;
+
+    border-radius: 10px;
+
+    background: rgba(
+        255,
+        255,
+        255,
+        0.18
+    );
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   PLAYED PART
+========================================= */
+
+.mini-line-progress {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    height: 100%;
+
+    border-radius: 10px;
+
+    background: #1db954;
+
+    transition:
+        width 0.08s linear;
+}
+
+
+/* =========================================
+   SMALL MOVING DOT
+========================================= */
+
+.mini-audio-line::after {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+
+    left: var(
+        --progress-position,
+        0%
+    );
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #1db954;
+
+    transform:
+        translate(
+            -50%,
+            -50%
+        );
+
+    opacity: 0;
+
+    transition:
+        opacity 0.2s ease,
+
+        box-shadow 0.2s ease;
+}
+
+
+/* =========================================
+   DOT HOVER
+========================================= */
+
+.mini-audio-line:hover::after {
+    opacity: 1;
+
+    box-shadow:
+        0 0 6px
+        rgba(29, 185, 84, 0.7);
+}
+
+
+/* =========================================
+   TIME
+========================================= */
+
+.preview-time {
+    min-width: 58px;
+
+    color: #999;
+
+    font-size: 10px;
+
+    text-align: right;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   LABEL
+========================================= */
+
+.preview-label {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 7px;
+
+    color: #777;
+
+    font-size: 10px;
+}
+
+
+.preview-label span:first-child {
+    color: #aaa;
+}
+
+
+/* =========================================
+   UNAVAILABLE
+========================================= */
+
+.preview-unavailable {
+    margin-top: 12px;
+
+    padding: 9px;
+
+    border-radius: 9px;
+
+    background: rgba(
+        255,
+        255,
+        255,
+        0.03
+    );
+
+    color: #777;
+
+    font-size: 11px;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   SONG CARD
+========================================= */
+
+.song-card {
+    position: relative;
+}
+
+
+/* =========================================
+   ALBUM IMAGE CONTAINER
+========================================= */
+
+.image-container {
+    position: relative;
+}
+
+
+/* =========================================
+   FAVORITE HEART BUTTON
+   TRANSPARENT / SHINY
+========================================= */
+
+.favorite-btn {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    outline: none;
+
+    border-radius: 50%;
+
+    /* IMPORTANT:
+       No visible background */
+    background: transparent !important;
+
+    color: rgba(
+        255,
+        255,
+        255,
+        0.95
+    );
+
+    cursor: pointer;
+
+    font-size: 25px;
+
+    z-index: 10;
+
+    transition:
+        transform 0.25s ease,
+        color 0.25s ease,
+        filter 0.25s ease;
+}
+
+
+/* =========================================
+   HEART HOVER
+========================================= */
+
+.favorite-btn:hover {
+    background: transparent !important;
+
+    color: #ffffff;
+
+    transform: scale(1.12);
+
+    filter:
+        drop-shadow(
+            0 0 5px
+            rgba(255, 255, 255, 0.55)
+        );
+}
+
+
+/* =========================================
+   FAVORITED HEART
+   GREEN + SHINY GLOW
+========================================= */
+
+.favorite-btn.favorited {
+    background: transparent !important;
+
+    color: #1db954;
+
+    filter:
+        drop-shadow(
+            0 0 4px
+            rgba(29, 185, 84, 0.55)
+        )
+        drop-shadow(
+            0 0 9px
+            rgba(29, 185, 84, 0.3)
+        );
+
+    animation:
+        heartPop 0.35s ease;
+}
+
+
+/* =========================================
+   FAVORITED HEART HOVER
+========================================= */
+
+.favorite-btn.favorited:hover {
+    background: transparent !important;
+
+    color: #1ed760;
+
+    transform: scale(1.15);
+
+    filter:
+        drop-shadow(
+            0 0 5px
+            rgba(29, 215, 96, 0.8)
+        )
+        drop-shadow(
+            0 0 11px
+            rgba(29, 215, 96, 0.45)
+        );
+}
+
+
+/* =========================================
+   HEART POP ANIMATION
+========================================= */
+
+@keyframes heartPop {
+
+    0% {
+        transform: scale(0.75);
+
+        filter:
+            drop-shadow(
+                0 0 0
+                rgba(29, 185, 84, 0)
+            );
+    }
+
+    45% {
+        transform: scale(1.3);
+
+        filter:
+            drop-shadow(
+                0 0 10px
+                rgba(29, 215, 96, 0.9)
+            );
+    }
+
+    70% {
+        transform: scale(0.95);
+    }
+
+    100% {
+        transform: scale(1);
+
+        filter:
+            drop-shadow(
+                0 0 4px
+                rgba(29, 185, 84, 0.55)
+            )
+            drop-shadow(
+                0 0 9px
+                rgba(29, 185, 84, 0.3)
+            );
+    }
+}
+
+
+/* =========================================
+   HEART SVG
+========================================= */
+
+.favorite-btn svg {
+    width: 24px;
+    height: 24px;
+
+    display: block;
+
+    overflow: visible;
+}
+
+
+/* =========================================
+   HEART FOCUS
+========================================= */
+
+.favorite-btn:focus {
+    background: transparent !important;
+
+    outline: none;
+
+    border: none;
+
+    box-shadow: none;
+}
+
+
+/* =========================================
+   HEART CLICK
+========================================= */
+
+.favorite-btn:active {
+    background: transparent !important;
+
+    transform: scale(0.9);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .preview-controls {
+        gap: 7px;
+    }
+
+
+    .preview-play-btn {
+        width: 32px;
+        height: 32px;
+
+        font-size: 14px;
+    }
+
+
+    .preview-time {
+        min-width: 52px;
+
+        font-size: 9px;
+    }
+
+
+    .favorite-btn {
+        width: 38px;
+        height: 38px;
+
+        top: 10px;
+        right: 10px;
+
+        font-size: 23px;
+    }
+
+
+    .favorite-btn svg {
+        width: 22px;
+        height: 22px;
+    }
+
+}
